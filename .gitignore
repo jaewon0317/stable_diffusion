@@ -1,0 +1,20 @@
+# Virtual Environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# IDE settings
+.idea/
+
+# Large model files - DO NOT COMMIT
+# These should be downloaded manually.
+models/
+*.safetensors
+
+# Build artifacts
+dist/
+build/
+*.egg-info/

@@ -1,0 +1,18 @@
+# NumPy 2.x 버전과의 충돌을 피하기 위해 1.x 버전 명시
+numpy==1.26.4
+
+# Torch 2.1.0과 호환성이 검증된 라이브러리 버전들
+diffusers==0.24.0
+transformers==4.35.2
+accelerate==0.25.0
+huggingface-hub==0.19.4
+safetensors==0.4.1
+
+# 웹 서버 및 기타 유틸리티
+Flask==3.0.3
+Flask-Cors==4.0.1
+Pillow==10.1.0
+
+# ControlNet 추가 라이브러리
+controlnet-aux
+opencv-python-headless

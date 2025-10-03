@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 스타일 사진 변환기</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Style to make the upload area interactive */
+        #original-image-container {
+            cursor: pointer;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+        #original-image-container:hover {
+            background-color: #f0f0f0; /* A light hover effect */
+            border-color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="main-container">
+            <div class="hero-section">
+                <h1 class="hero-title">
+                    <i class="fas fa-magic"></i> AI 스타일 사진 변환기
+                </h1>
+                <p class="hero-subtitle">
+                    이미지를 선택하고 AI로 다양한 스타일로 변환해보세요
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title text-center mb-4">
+                        <i class="fas fa-images"></i> 이미지 변환 작업공간
+                    </h5>
+
+                    <div class="image-comparison" id="imageComparison">
+                        <div class="image-container" id="original-image-container">
+                            <div id="upload-placeholder" class="text-center text-muted">
+                                <i class="fas fa-upload fa-3x mb-3"></i>
+                                <p><strong>원본 이미지 업로드</strong></p>
+                                <small>여기를 클릭하거나 파일을 드래그하세요</small>
+                            </div>
+                        </div>
+                        <div class="image-container" id="transformed-image-container">
+                             <div class="text-center text-muted">
+                                <i class="fas fa-magic fa-3x mb-3"></i>
+                                <p><strong>변환된 이미지</strong></p>
+                                <small>AI가 변환한 이미지가 여기에 표시됩니다</small>
+                            </div>
+                            <div class="loading-spinner" id="loadingSpinner" style="display: none;">
+                                <div class="spinner-border" role="status">
+                                    <span class="visually-hidden">변환 중...</span>
+                                </div>
+                                <p class="mt-2">AI가 이미지를 변환하고 있습니다...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <div id="styleOptions" class="d-flex justify-content-center align-items-center gap-3 my-3">
+                            <div class="style-option" data-style="sketch">
+                                <i class="fas fa-pencil-alt"></i>
+                                <h6>스케치</h6>
+                            </div>
+                            <div class="style-option" data-style="pixel">
+                                <i class="fas fa-th"></i>
+                                <h6>픽셀</h6>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <button id="transformImage" class="btn btn-custom btn-lg w-50 mt-2" disabled>
+                                <i class="fas fa-magic"></i> 스타일 변환
+                            </button>
+                        </div>
+                    </div>
+
+                     <div class="text-center mt-4" id="downloadSection" style="display: none;">
+                        <hr>
+                        <button id="downloadOriginal" class="btn btn-custom me-2">
+                            <i class="fas fa-download"></i> 원본 다운로드
+                        </button>
+                        <button id="downloadTransformed" class="btn btn-custom">
+                            <i class="fas fa-download"></i> 변환본 다운로드
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+
+            
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</body>
+</html>
