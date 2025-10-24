@@ -18,3 +18,18 @@ models/
 dist/
 build/
 *.egg-info/
+
+# Temporary bundles (download links)
+bundles/
+
+# Test/sample images
+*.jpg
+*.jpeg
+*.png
+*.webp
+!static/*.png
+!static/*.jpg
+
+# Backup files
+*_old.py
+*_backup.*

@@ -1,5 +1,10 @@
+--extra-index-url https://download.pytorch.org/whl/cu121
+torch==2.1.2+cu121
+torchvision==0.16.2+cu121
+torchaudio==2.1.2+cu121
+
 # NumPy 2.x 버전과의 충돌을 피하기 위해 1.x 버전 명시
-numpy==1.26.4
+numpy==1.26.3
 
 # Torch 2.1.0과 호환성이 검증된 라이브러리 버전들
 diffusers==0.24.0
@@ -16,3 +21,6 @@ Pillow==10.1.0
 # ControlNet 추가 라이브러리
 controlnet-aux
 opencv-python-headless
+
+# xFormers (메모리 최적화)
+xformers==0.0.23.post1
